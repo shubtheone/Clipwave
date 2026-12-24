@@ -1,0 +1,13 @@
+services:
+  clipwave:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      APP_PASSWORD: ${APP_PASSWORD:-}
+      MAX_CLIP_SECONDS: ${MAX_CLIP_SECONDS:-3600}
+    volumes:
+      - models:/models
+    restart: unless-stopped
+volumes:
+  models:

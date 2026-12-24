@@ -1,0 +1,13 @@
+.env
+.venv/
+.models/
+__pycache__/
+*.py[cod]
+*.mlpackage/
+*.onnx
+Audio/
+.DS_Store
+.pytest_cache/
+*.wav
+*.mp3
+*.flac

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101112">
+<title>Clipwave · YouTube audio trimmer</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/mark.svg">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<header><a href="/" class="brand"><img width="34" height="34" alt="" src="/mark.svg">Clipwave</a>
+<button class="ghost" id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8c-.8.3-1 1-1 2M12 17h.01"/></svg>How it works</button></header>
+<main>
+<section id="intro">
+<div id="art" aria-hidden="true"><svg viewBox="0 0 920 146" id="wave"></svg></div>
+<h1>Turn YouTube into <em>audio.</em></h1>
+<p>Choose a moment, clean up the speech, and download your clip.</p>
+</section>
+<form id="lookup">
+<svg class="yt" viewBox="0 0 30 22" aria-hidden="true"><rect x="0" y="1" width="30" height="20" rx="6" fill="#f63c41"/><path d="M12 6.5V15.5L20 11Z" fill="#fff"/></svg>
+<input type="text" id="url" maxlength="2048" required autocomplete="off" aria-label="YouTube URL" placeholder="Paste a YouTube link" spellcheck="false">
+<button id="load" class="primary">Load video <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+</form>
+<div id="feedback" role="status"></div>
+<div id="features"><span>MP3 &amp; WAV</span><i></i><span>Precise trimming</span><i></i><span>Sidon speech cleanup</span></div>
+<section id="studio" hidden>
+<div id="video">
+<img id="thumbnail" alt="" referrerpolicy="no-referrer">
+<div><h2 id="title"></h2><p id="author"></p></div><span id="total"></span>
+</div>
+<fieldset id="controls">
+<div class="row"><h3>Trim audio</h3><div class="presets"><button data-time="15">15s</button><button data-time="30">30s</button><button data-time="60">1m</button><button data-time="300">5m</button><button data-time="full">Full</button></div></div>
+<div class="track" id="track">
+<div id="selection"></div>
+<button role="slider" class="handle" id="left" aria-label="Clip start" aria-orientation="horizontal"></button>
+<button role="slider" class="handle" id="right" aria-label="Clip end" aria-orientation="horizontal"></button>
+</div>
+<div id="scale"></div>
+<div class="times">
+<label>Start time<input type="text" id="start" aria-label="Start time" placeholder="00:00"></label>
+<label>Clip length<span class="length"><input type="number" id="length" min="0" step="any"><select aria-label="Duration unit" id="unit"><option value="1">Seconds</option><option value="60">Minutes</option></select></span></label>
+<label>End time<input type="text" id="end" aria-label="End time" placeholder="00:00"></label>
+</div>
+<p id="hint" role="status"></p>
+<div class="options">
+<label>Audio format<select id="format"><option value="mp3">MP3 · 160 kbps</option><option value="wav">WAV · 48 kHz</option></select></label>
+<label>Sidon speech cleanup<select id="mode"><option value="auto">Auto · Check speech quality</option><option value="on">On · Always restore</option><option value="off">Off · Keep original sound</option></select></label>
+</div>
+<div class="bottom"><div><span>Selected clip</span><strong id="summary"></strong></div>
+<button class="primary" id="export">Create clip <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button></div>
+</fieldset>
+<div id="progress" role="status" hidden></div>
+<section id="ready" hidden><div><h3>Clip ready</h3><p id="details"></p></div><audio id="player" controls preload="metadata"></audio><a class="primary" id="save" download>Download</a></section>
+</section>
+</main>
+<footer>Only use recordings you have permission to download and process.</footer>
+<dialog id="guide"><form method="dialog"><button aria-label="Close" class="ghost">✕</button></form>
+<h2>How it works</h2>
+<p><b>1. Load a recording</b><br>Paste a public YouTube video link. Clipwave reads the title and duration before downloading audio.</p>
+<p><b>2. Choose your clip</b><br>Drag the handles or enter a start time and length in seconds or minutes. Times accept seconds, mm:ss or hh:mm:ss. The estimate changes with the format.</p>
+<p><b>3. Export and listen</b><br>Auto compares speech samples when quality is low. Sidon is designed for single-speaker recordings and can change voices or background sounds. Choose Off to skip it.</p>
+<p>Processing runs on this server. Download your file within 15 minutes of export.</p>
+</dialog>
+</body></html>
